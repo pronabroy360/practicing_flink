@@ -1,0 +1,38 @@
+# Env
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+venv/
+producer/.venv/
+
+# OS / editor
+.DS_Store
+.vscode/
+
+# Data (nothing generated or large should be committed)
+data/
+
+# Binaries / deps
+*.jar
+
+# Artifacts / screenshots
+*.png
+
+# Placeholder files
+.keep
+
+# ClickHouse / checkpoints / volumes
+clickhouse_data/
+flink-checkpoints/
+
+# Logs
+*.log
+
+# Internal planning docs
+.kimchi/

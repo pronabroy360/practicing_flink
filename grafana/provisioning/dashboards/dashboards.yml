@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: 'synthea-healthcare'
+    orgId: 1
+    folder: 'synthea-healthcare'
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /etc/grafana/dashboards

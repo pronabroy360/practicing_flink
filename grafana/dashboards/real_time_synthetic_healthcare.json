@@ -1,0 +1,115 @@
+{
+  "__inputs": [],
+  "__requires": [
+    {
+      "type": "clickhouse",
+      "id": "clickhouse",
+      "name": "ClickHouse",
+      "version": "1"
+    }
+  ],
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "datasource": {
+        "type": "clickhouse",
+        "uid": "clickhouse"
+      },
+      "description": "Encounters per minute (derived from 5-min tumbling agg).",
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        }
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "id": 1,
+      "options": {
+        "legend": { "showLegend": true }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "queryType": "query",
+          "query": "SELECT window_start AS time, sum(encounter_count) AS value FROM synthea.encounter_5min_agg WHERE encounter_class != '' GROUP BY time ORDER BY time"
+        }
+      ],
+      "title": "Encounters per minute",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "clickhouse",
+        "uid": "clickhouse"
+      },
+      "description": "Top 10 conditions over all time.",
+      "gridPos": { "h": 10, "w": 12, "x": 12, "y": 0 },
+      "id": 2,
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "queryType": "query",
+          "query": "SELECT condition_code, sum(new_condition_records) AS records FROM synthea.condition_15min_agg GROUP BY condition_code ORDER BY records DESC LIMIT 10"
+        }
+      ],
+      "title": "Top 10 conditions",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "clickhouse",
+        "uid": "clickhouse"
+      },
+      "description": "High-cost claim anomalies feed (volume).",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "id": 3,
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "queryType": "query",
+          "query": "SELECT event_time AS time, count() AS value FROM synthea.claim_anomaly_events GROUP BY time ORDER BY time"
+        }
+      ],
+      "title": "High-cost anomalies (last 1h)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "clickhouse",
+        "uid": "clickhouse"
+      },
+      "description": "Invalid records routed to DLQ.",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "id": 4,
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "queryType": "query",
+          "query": "SELECT event_time AS time, count() AS value FROM synthea.invalid_healthcare_events_dlq GROUP BY time ORDER BY time"
+        }
+      ],
+      "title": "Invalid events (DLQ, last 1h)",
+      "type": "timeseries"
+    }
+  ],
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": ["synthea", "kafka", "flink", "clickhouse"],
+  "templating": { "list": [] },
+  "time": { "from": "now-10y", "to": "now" },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Real-Time Synthetic Healthcare Operations Dashboard",
+  "uid": "synthea-real-time-healthcare",
+  "version": 1
+}
